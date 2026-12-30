@@ -8,15 +8,15 @@ export function Footer() {
       <div className="page-shell footer-main">
         <div>
           <Link href="/#accueil" className="brand" aria-label="Retour en haut">
-            <span>SF</span>
-            <b>.</b>
+            <span>saad@portfolio</span>
+            <b>:~$ exit</b>
           </Link>
           <p>AI &amp; Data Engineer — des données brutes aux systèmes intelligents.</p>
         </div>
         <div className="footer-links">
           {profile.navItems.slice(1).map((item) => (
             <Link key={item.href} href={item.href}>
-              {item.label}
+              ./{item.label.toLowerCase()}
             </Link>
           ))}
         </div>
@@ -26,7 +26,7 @@ export function Footer() {
       </div>
       <div className="page-shell footer-bottom">
         <span>© {new Date().getFullYear()} Saad Filali</span>
-        <span>Conçu avec précision · Next.js / TypeScript</span>
+        <span>Built with Next.js / TypeScript</span>
       </div>
     </footer>
   );

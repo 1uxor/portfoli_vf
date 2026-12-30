@@ -2,6 +2,7 @@ import { existsSync } from "node:fs";
 import path from "node:path";
 import { ArrowUpRight } from "lucide-react";
 import { About } from "@/components/About";
+import { BootLoader } from "@/components/BootLoader";
 import { CertificationCard } from "@/components/CertificationCard";
 import { Contact } from "@/components/Contact";
 import { EducationSection } from "@/components/EducationSection";
@@ -26,6 +27,7 @@ export default function HomePage() {
 
   return (
     <>
+      <BootLoader />
       <Navbar />
       <main id="main-content">
         <Hero hasProfileImage={hasProfileImage} hasCv={hasCv} />
@@ -37,8 +39,9 @@ export default function HomePage() {
               <SectionHeader
                 eyebrow="CE QUE JE CONSTRUIS"
                 index="01"
-                title={"De la donnée brute\naux systèmes intelligents."}
+                title={"De la donnée brute aux systèmes intelligents."}
                 description="Une approche complète : modèles, données, orchestration et mise en production réunis dans des systèmes cohérents."
+                command="cat expertise.md"
               />
             </MotionReveal>
             <div className="expertise-grid">
@@ -55,8 +58,9 @@ export default function HomePage() {
               <SectionHeader
                 eyebrow="SELECTED WORK"
                 index="02"
-                title={"Des systèmes IA & Data\nconstruits pour résoudre\ndes problèmes concrets."}
+                title={"Des systèmes IA & Data construits pour résoudre des problèmes concrets."}
                 description="Trois projets majeurs, présentés par leur logique d'architecture plutôt que par une simple liste de technologies."
+                command="ls -la ~/projects"
               />
             </MotionReveal>
             <div className="projects-grid">
@@ -73,8 +77,9 @@ export default function HomePage() {
               <SectionHeader
                 eyebrow="EXPÉRIENCES"
                 index="03"
-                title={"Entre recherche,\nIA appliquée et production."}
+                title={"Entre recherche, IA appliquée et production."}
                 description="Un parcours au croisement de la recherche, de l'ingénierie des données et des applications IA."
+                command="cat experience.log"
               />
             </MotionReveal>
             <ExperienceTimeline />
@@ -89,8 +94,9 @@ export default function HomePage() {
               <SectionHeader
                 eyebrow="STACK"
                 index="04"
-                title={"Technologies avec lesquelles\nje construis."}
+                title={"Technologies avec lesquelles je construis."}
                 description="Des modèles aux pipelines, de l'infrastructure aux interfaces qui les rendent utilisables."
+                command="tree ~/skills"
               />
             </MotionReveal>
             <SkillsGrid />
@@ -103,7 +109,8 @@ export default function HomePage() {
               <SectionHeader
                 eyebrow="FORMATION"
                 index="05"
-                title={"Fondations scientifiques,\nspécialisation IA & Data."}
+                title={"Fondations scientifiques, spécialisation IA & Data."}
+                command="cat education.md"
               />
             </MotionReveal>
             <EducationSection />

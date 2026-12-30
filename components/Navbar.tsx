@@ -29,14 +29,14 @@ export function Navbar() {
     <header className={cn("site-nav", scrolled && "site-nav--scrolled")}>
       <nav className="page-shell nav-inner" aria-label="Navigation principale">
         <Link href="/#accueil" className="brand" aria-label="Saad Filali — Accueil">
-          <span>SF</span>
-          <b>.</b>
+          <span>saad@portfolio</span>
+          <b>:~$</b>
         </Link>
 
         <div className="nav-links" aria-label="Sections du portfolio">
           {profile.navItems.map((item) => (
             <Link key={item.href} href={item.href}>
-              {item.label}
+              ./{item.label.toLowerCase()}
             </Link>
           ))}
         </div>
@@ -63,7 +63,7 @@ export function Navbar() {
             <Linkedin size={17} />
           </a>
           <Link className="nav-cta" href="/#contact">
-            Me contacter <ArrowUpRight size={15} />
+            ./contact <ArrowUpRight size={15} />
           </Link>
         </div>
 
@@ -91,7 +91,7 @@ export function Navbar() {
               {profile.navItems.map((item, index) => (
                 <Link key={item.href} href={item.href} onClick={() => setOpen(false)}>
                   <span>0{index + 1}</span>
-                  {item.label}
+                  ./{item.label.toLowerCase()}
                 </Link>
               ))}
               <div className="mobile-socials">

@@ -3,6 +3,7 @@
 import { ArrowRight, ArrowUpRight, Github, Linkedin, Mail, Phone } from "lucide-react";
 import { FormEvent, useState } from "react";
 import { contactConfig, profile } from "@/data/profile";
+import { PromptLine } from "@/components/PromptLine";
 
 export function Contact() {
   const [message, setMessage] = useState("");
@@ -25,6 +26,7 @@ export function Contact() {
       <div className="page-shell contact-shell">
         <div className="contact-intro">
           <span className="eyebrow-inline">07 / CONTACT</span>
+          <PromptLine command="./contact.sh" />
           <h2>
             <span>Construisons quelque chose</span>
             <span className="text-gradient">d&apos;intelligent.</span>
@@ -68,7 +70,7 @@ export function Contact() {
 
         <form className="contact-form" onSubmit={handleSubmit}>
           <div className="form-head">
-            <span>NOUVEAU MESSAGE</span>
+            <span>./send-message.sh</span>
             <i aria-hidden="true" />
           </div>
           <div className="form-row">

@@ -1,6 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import { about, profile } from "@/data/profile";
 import { MotionReveal } from "@/components/MotionReveal";
+import { PromptLine } from "@/components/PromptLine";
 
 export function About() {
   return (
@@ -8,12 +9,13 @@ export function About() {
       <div className="page-shell about-grid">
         <MotionReveal className="about-title-block">
           <span className="eyebrow-inline">06 / À PROPOS</span>
+          <PromptLine command="cat about.md" />
           <h2>
             {about.title.split("\n").map((line) => (
               <span key={line}>{line}</span>
             ))}
           </h2>
-          <p className="about-statement">“{profile.statement}”</p>
+          <p className="about-statement">&gt; {profile.statement}</p>
         </MotionReveal>
 
         <MotionReveal className="about-copy" delay={0.08}>
@@ -21,7 +23,7 @@ export function About() {
             <p key={paragraph}>{paragraph}</p>
           ))}
           <a href="#contact">
-            Parlons de votre projet <ArrowUpRight size={16} />
+            ./contact.sh <ArrowUpRight size={16} />
           </a>
         </MotionReveal>
 
