@@ -15,7 +15,7 @@ export const profile = {
   linkedin: "https://linkedin.com/in/saadfilali1",
   github: null as string | null,
   cvPath: "/cv/Saad-Filali-CV.pdf",
-  profileImage: "/images/profile.jpg",
+  profileImage: "/images/profile.png",
   siteUrl:
     process.env.NEXT_PUBLIC_SITE_URL ??
     "https://saad-filali-ai-data.idealgecko8.chatgpt.site",

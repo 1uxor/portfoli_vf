@@ -1,51 +1,65 @@
-import { BadgeCheck, ExternalLink } from "lucide-react";
+"use client";
 
-type CertificationCardProps = {
-  provider: string;
-  title: string;
-  mark: string;
-  issued?: string;
-  credentialId?: string;
-  credentialUrl: string;
+import { PointerEvent } from "react";
+import { CheckCircle, ExternalLink, FileText } from "lucide-react";
+import type { Certification } from "@/data/certifications";
+
+type Props = {
+  cert: Certification;
+  onHover: (cert: Certification, e: PointerEvent) => void;
+  onLeave: () => void;
 };
 
-export function CertificationCard({
-  provider,
-  title,
-  mark,
-  issued,
-  credentialId,
-  credentialUrl,
-}: CertificationCardProps) {
+export function CertificationCard({ cert, onHover, onLeave }: Props) {
+  const href = cert.credentialUrl || cert.pdfPath;
+
   return (
-    <a
-      className="certification-card"
-      href={credentialUrl}
-      target="_blank"
-      rel="noreferrer"
-      aria-label={`Voir le diplôme ${title} (nouvel onglet)`}
+    <li
+      onPointerMove={(e) => onHover(cert, e)}
+      onPointerLeave={onLeave}
+      className={`cert-card${cert.type === "specialization" ? " cert-card--special" : ""}`}
     >
-      <div className="certification-mark">{mark}</div>
-      <div className="certification-content">
-        <span className="certification-provider">{provider}</span>
-        <h3>{title}</h3>
-        {(issued || credentialId) && (
-          <p className="certification-meta">
-            {issued && <span>{issued}</span>}
-            {credentialId && <span>ID · {credentialId}</span>}
-          </p>
-        )}
+      <div className="cert-card-head">
+        <CheckCircle
+          className="cert-card-check"
+          size={16}
+          strokeWidth={1.5}
+          aria-hidden="true"
+        />
+        <h3 className="cert-card-title">{cert.title}</h3>
       </div>
-      <BadgeCheck
-        className="certification-status"
-        size={19}
-        strokeWidth={1.5}
-        aria-hidden="true"
-      />
-      <span className="certification-action">
-        Voir le diplôme
-        <ExternalLink size={13} strokeWidth={1.7} aria-hidden="true" />
-      </span>
-    </a>
+
+      <p className="cert-card-meta">
+        {cert.provider} · {cert.issued}
+      </p>
+
+      <div className="cert-card-tags">
+        {cert.skills.map((skill) => (
+          <span key={skill} className="cert-tag">
+            {skill}
+          </span>
+        ))}
+      </div>
+
+      <a
+        href={href}
+        target="_blank"
+        rel="noreferrer"
+        className="cert-card-link"
+        aria-label={`Voir ${cert.title}`}
+      >
+        {cert.credentialUrl ? (
+          <>
+            <ExternalLink size={13} strokeWidth={1.7} aria-hidden="true" />
+            Vérifier
+          </>
+        ) : (
+          <>
+            <FileText size={13} strokeWidth={1.7} aria-hidden="true" />
+            Voir PDF
+          </>
+        )}
+      </a>
+    </li>
   );
 }
